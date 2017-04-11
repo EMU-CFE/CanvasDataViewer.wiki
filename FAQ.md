@@ -1,4 +1,4 @@
-### "Why are there two databases in this project?"
+## "Why are there two databases in this project?"
 
 Great question. Stated simply, CanvasDataStore holds data and CanvasDataLevel1 holds views to the data.  Here's more detail...
 
