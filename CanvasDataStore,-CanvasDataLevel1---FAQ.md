@@ -17,8 +17,8 @@ In the spirit of being a turnkey application, we took anything that has to be mo
 * There is one view for each table in Canvas Data. 
 * Most raw tables in Canvas Data are actually comprised of two tables that end in _dim and _fact.  This the *star schema* model for database organization.  ([Read about it in Wikipedia.](https://en.wikipedia.org/wiki/Star_schema))  
 * All the views in CDL1 combine the _dim and _fact tables into one view for convenience:
-  1. Views are based on the _dim table and linked on id=*table*_id
-  2. When there are duplicate fields in both tables, the field is pulled from the _dim table.  (We haven't evaluated yet whether the data really got stored in the _fact table.  Please let us know if you see problems with that.)
+ 1. Views are based on the _dim table and linked on id=*table*_id
+ 2. When there are duplicate fields in both tables, the field is pulled from the _dim table.  (We haven't evaluated yet whether the data really got stored in the _fact table.  Please let us know if you see problems with that.)
 * All the CDL1 views are built by hand, which means they have to be update by hand if new fields or tables are added to Canvas Data.  (That's the main reason we pulled these views out of CDS--we think CDL1 will need to get updated more often.)
 
 ## Will there be a CanvasDataLevel2 (CDL2)?
