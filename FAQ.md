@@ -27,6 +27,16 @@ Yes.  We're working on a set of views in CDL2 that are more readable than what y
 
 CDL2 will also include views that are more analytic. 
 
+## Why does the Requests (dbo.vRequests) only include 1 day of data?
+
+The Requests table (CanvasDataStore.dbo.requests, CanvasDataLevel1.dbo.vRequests) shows you webpage views for every user.  It comes in two versions.  The regular API we use to download Canvas Data files pulls down a requests table view that only covers one day.  There is another API which pulls down the full request history.  
+
+After extensive testing we determined that SQL Server can't reasonably support the full requests table.  Our current full download included over 2.2 billion records.  We were able to load that data into a SQL Server table, but it took almost a day to build some indexes on it, and some queries on it would run for 8 hours or more.  We are studying creating a separate project to host this data in a no-SQL database application like Hadoop or MongoDB, but it's going to take a while.
+
+## Why SQL Server, why not MySQL?
+
+We started this project in SQL Server because that's the tool we used internally for our database needs (we didn't have MySQL experience.)  We're currently working on a MySQL version of the application, but we don't expect to have it available until Fall 2017.
+
 ## How can I contribute?
 
 We welcome contributions to any part of the project, but we're most hopeful that institutions will contribute analytic views/stored procedures/functions to CDL2.
