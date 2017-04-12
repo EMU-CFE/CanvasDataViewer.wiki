@@ -29,7 +29,7 @@ CDL2 will also include views that are more analytic.
 
 ## Why does the Requests table (dbo.vRequests) only include 1 day of data?
 
-The Requests table (CanvasDataStore.dbo.requests, CanvasDataLevel1.dbo.vRequests) shows you webpage views for every user.  It comes in two versions.  The regular API we use to download Canvas Data files pulls down a requests table view that only covers one day.  There is another API which pulls down the full request history.  
+The Requests table (CanvasDataStore.dbo.requests, CanvasDataLevel1.dbo.vRequests) shows you webpage views for every user.  It comes in two versions.  The regular API we use to download Canvas Data files pulls down requests data for one day.  There is another API which pulls down the full request history.  
 
 After extensive testing we determined that SQL Server can't reasonably support the full requests table.  Our current full download included over 2.2 billion records.  We were able to load that data into a SQL Server table, but it took almost a day to build some indexes on it, and some queries on it would run for 8 hours or more.  We are studying creating a separate project to host this data in a no-SQL database application like Hadoop or MongoDB, but it's going to take a while.
 
