@@ -27,7 +27,7 @@ Yes.  We're working on a set of views in CDL2 that are more readable than what y
 
 CDL2 will also include views that are more analytic. 
 
-## Why does the Requests (dbo.vRequests) only include 1 day of data?
+## Why does the Requests table (dbo.vRequests) only include 1 day of data?
 
 The Requests table (CanvasDataStore.dbo.requests, CanvasDataLevel1.dbo.vRequests) shows you webpage views for every user.  It comes in two versions.  The regular API we use to download Canvas Data files pulls down a requests table view that only covers one day.  There is another API which pulls down the full request history.  
 
